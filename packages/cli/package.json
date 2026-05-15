@@ -16,6 +16,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "generate": "tsx src/index.ts generate",
     "dev": "tsx src/index.ts dev",
     "check": "tsc -p tsconfig.json --noEmit"
   },

@@ -21,6 +21,7 @@
     "@svgr/plugin-svgo": "^8.0.0"
   },
   "devDependencies": {
+    "@types/node": "^24.10.1",
     "typescript": "^5.9.3"
   }
 }
