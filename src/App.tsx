@@ -1,6 +1,6 @@
-import { type CSSProperties, type FormEvent, useState } from "react";
+import { type FormEvent, useState } from "react";
 import { downloadBlob, renderPngBlob } from "./download";
-import { generateIcon, type GeneratedIcon, toFileName } from "./iconGenerator";
+import { type GeneratedIcon, generateIcon, toFileName } from "./iconGenerator";
 import "./styles.css";
 
 const colorOptions = ["#141414", "#1751f1", "#0f7b5f", "#a23b00"];
@@ -20,7 +20,7 @@ const initialIcon: GeneratedIcon = {
 
 export function App() {
   const [description, setDescription] = useState(
-    "검색 가능한 문서 아이콘 만들어줘. 작은 SaaS 대시보드 버튼에 들어갈 수 있게 단순하고 선명하게."
+    "검색 가능한 문서 아이콘 만들어줘. 작은 SaaS 대시보드 버튼에 들어갈 수 있게 단순하고 선명하게.",
   );
   const [fileName, setFileName] = useState("document-search");
   const [size, setSize] = useState(24);
@@ -58,7 +58,7 @@ export function App() {
   function downloadSvg() {
     downloadBlob(
       `${generated.fileName}.svg`,
-      new Blob([`${generated.svg}\n`], { type: "image/svg+xml" })
+      new Blob([`${generated.svg}\n`], { type: "image/svg+xml" }),
     );
     setStatus("SVG saved");
   }
@@ -74,10 +74,6 @@ export function App() {
       <header className="topbar">
         <div>
           <h1>Iconroom</h1>
-        </div>
-        <div className="topbar-actions" aria-label="Generation status">
-          <span className="status-dot" />
-          <span>{status}</span>
         </div>
       </header>
 
@@ -102,19 +98,6 @@ export function App() {
                 aria-live="polite"
               />
             </div>
-          </div>
-
-          <div className="preview-strip" aria-label="Icon color previews">
-            {colorOptions.map((color) => (
-              <button
-                className={color === previewColor ? "swatch is-active" : "swatch"}
-                key={color}
-                type="button"
-                style={{ "--swatch": color } as CSSProperties}
-                onClick={() => setPreviewColor(color)}
-                aria-label={`${color} preview`}
-              />
-            ))}
           </div>
         </section>
 
@@ -148,17 +131,33 @@ export function App() {
                   max={128}
                   step={1}
                   value={size}
-                  onChange={(event) => setSize(clamp(Number(event.target.value) || 24, 16, 128))}
+                  onChange={(event) =>
+                    setSize(clamp(Number(event.target.value) || 24, 16, 128))
+                  }
                 />
               </label>
             </div>
 
-            <button className="primary-action" type="submit" disabled={isGenerating}>
+            <button
+              className="primary-action"
+              type="submit"
+              disabled={isGenerating}
+            >
               {isGenerating ? "Generating" : "Generate"}
             </button>
           </form>
 
           <section className="code-block" aria-label="Generated SVG code">
+            <form className="color-options" aria-label="Choose preview color">
+              <label htmlFor="previewColor">색상</label>
+              <input
+                type="text"
+                value={previewColor}
+                onChange={(event) => setPreviewColor(event.target.value)}
+                aria-label="Choose preview color"
+              />
+            </form>
+
             <div className="panel-row">
               <label htmlFor="svgCode">SVG 코드</label>
               <button
@@ -172,7 +171,13 @@ export function App() {
                 Copy
               </button>
             </div>
-            <textarea id="svgCode" spellCheck="false" rows={11} value={generated.svg} readOnly />
+            <textarea
+              id="svgCode"
+              spellCheck="false"
+              rows={11}
+              value={generated.svg}
+              readOnly
+            />
           </section>
 
           <div className="download-grid">
