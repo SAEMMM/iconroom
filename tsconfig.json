@@ -1,9 +1,4 @@
 {
   "files": [],
-  "references": [
-    { "path": "packages/core" },
-    { "path": "packages/react" },
-    { "path": "packages/preview" },
-    { "path": "packages/cli" }
-  ]
+  "references": [{ "path": "./tsconfig.app.json" }]
 }
